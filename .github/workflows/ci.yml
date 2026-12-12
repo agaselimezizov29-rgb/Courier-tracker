@@ -25,10 +25,11 @@ jobs:
           name: coverage-report
           path: coverage.xml
 
-  docker-build:
+    docker-build:
     runs-on: ubuntu-latest
     needs: lint-and-test
-    if: ${{ hashFiles('Dockerfile') != '' }}
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t courier-tracker:ci .
+      - name: Docker yığımı (Dockerfile olanda)
+        if: ${{ hashFiles('Dockerfile') != '' }}
+        run: docker build -t courier-tracker:ci .
